@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "recipe_id": "branch-jacobi-public-data-v1",
+  "paths": {
+    "raw_root": "RAW_ROOT_SET_BY_DATA_CLI",
+    "artifact_root": "ARTIFACT_ROOT_SET_BY_DATA_CLI"
+  },
+  "target_model": {
+    "repo_id": "Qwen/Qwen3-4B",
+    "revision": null,
+    "path": "MODEL_PATH_SET_BY_DATA_CLI",
+    "name": "Qwen3-4B",
+    "trust_remote_code": false
+  },
+  "sources": {
+    "nemotron_v2": {
+      "repo_id": "nvidia/Nemotron-Post-Training-Dataset-v2",
+      "revision": "5c89e01dd720ae0f4058445ed49c5fb68a03c76e",
+      "directory": "nvidia__Nemotron-Post-Training-Dataset-v2__5c89e01dd720ae0f4058445ed49c5fb68a03c76e",
+      "include_splits": [
+        "math",
+        "code",
+        "stem"
+      ],
+      "expected_rows": {
+        "math": 239467,
+        "code": 175000,
+        "stem": 355000
+      }
+    },
+    "codealpaca": {
+      "repo_id": "sahil2801/CodeAlpaca-20k",
+      "revision": "152bb5e9a29651266b018106053980070a0521a1",
+      "directory": "sahil2801__CodeAlpaca-20k__152bb5e9a29651266b018106053980070a0521a1",
+      "file": "code_alpaca_20k.json",
+      "expected_rows": 20022,
+      "prompt_template": "official_codealpaca"
+    },
+    "step_sft": {
+      "repo_id": "stepfun-ai/Step-3.5-Flash-SFT",
+      "revision": "c994154a801557540c56af623f31b58c4770c652",
+      "directory": "stepfun-ai__Step-3.5-Flash-SFT__c994154a801557540c56af623f31b58c4770c652",
+      "glob": "json/general/chunk_*.json",
+      "expected_rows": 1819536
+    }
+  },
+  "generation": {
+    "temperature": 0.6,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_new_tokens": 2048,
+    "context_length": 40960,
+    "generate_batch_size": 128,
+    "tp_size": 1,
+    "default_dp_size": 4,
+    "default_gpu_groups": "0;1;2;3",
+    "mem_fraction_static": 0.82
+  },
+  "training_cache": {
+    "max_length": 3072,
+    "chat_template": "qwen3-instruct",
+    "is_preformatted": true,
+    "train_only_last_turn": true,
+    "shuffle_seed": 42,
+    "minimum_loss_tokens": 32,
+    "default_num_proc": 8,
+    "tokenization_length": 8192
+  },
+  "preprocessing": {
+    "max_prompt_tokens": 8160,
+    "prompt_rows_per_shard": 10000
+  }
+}
